@@ -50,13 +50,15 @@ Overwrite `public/resume.pdf` with your latest CV, keeping the same file name.
 
 ### Contact form (free email delivery)
 
-The form sends messages through [FormSubmit](https://formsubmit.co), which is free and needs no account or API key. The address it delivers to is set in `formEndpoint` in `src/data/site.ts`.
+The form sends messages through [Web3Forms](https://web3forms.com): free (250 messages a month), no server needed.
 
-**One-time activation:** the first message sent from the live site triggers an "Activate Form" email from FormSubmit to that inbox. Click the button in it once; from then on every message is delivered. Check your spam folder if it does not arrive.
+1. Go to [web3forms.com](https://web3forms.com), enter the email address that should receive messages, and create an access key. The key is emailed to you.
+2. Paste it into `web3formsKey` in `src/data/site.ts` and push. The key is meant to be public, so committing it is fine.
 
-- **Hide your address (optional):** after activating, FormSubmit emails you a random alias. Replace the email in `formEndpoint` with that alias so the address is not visible in the page source.
-- **Spam protection:** a hidden honeypot field silently drops bot submissions.
-- **Fallback:** if sending fails, the visitor's email app opens with the message filled in. Set `formEndpoint` to '' to always use that instead.
+- **Spam protection:** a hidden honeypot checkbox silently drops bot submissions.
+- **Reply-to:** replying to a message emails the visitor directly.
+- **No key set:** the form opens the visitor's email app with the message filled in instead.
+- **If sending fails:** the visitor sees an error with an "Email me instead" link.
 
 ## Local development
 

@@ -43,7 +43,13 @@ import { site } from '@/data/site';
         </ul>
       </div>
 
-      <form class="form" data-contact-form data-endpoint={site.formEndpoint} data-email={site.email} novalidate>
+      <form
+        class="form"
+        data-contact-form
+        data-endpoint={site.web3formsKey ? 'https://api.web3forms.com/submit' : ''}
+        data-email={site.email}
+        novalidate
+      >
         <div class="form__row">
           <label class="field">
             <span class="field__label">Name</span>
@@ -62,11 +68,11 @@ import { site } from '@/data/site';
           <span class="field__label">Message</span>
           <textarea class="field__input" name="message" rows="5" required></textarea>
         </label>
-        <!-- FormSubmit options: email layout and a hidden honeypot that bots fill in -->
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
+        <!-- Web3Forms: public access key, sender label, and a hidden honeypot that bots tick -->
+        <input type="hidden" name="access_key" value={site.web3formsKey} />
+        <input type="hidden" name="from_name" value={`${site.shortName} portfolio`} />
         <div class="form__trap" aria-hidden="true">
-          <label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+          <label>Leave this unchecked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
         </div>
         <div class="form__footer">
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
@@ -294,7 +300,7 @@ import { site } from '@/data/site';
     });
   });
 
-  // Contact form: posts to `formEndpoint` if configured, otherwise opens a pre-filled email.
+  // Contact form: posts to Web3Forms when an access key is set, otherwise opens a pre-filled email.
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
 
@@ -340,8 +346,8 @@ import { site } from '@/data/site';
       status?.append(link);
     };
 
-    // Bots fill the hidden honeypot; pretend success and send nothing
-    if (String(data.get('_honey') ?? '') !== '') {
+    // Bots tick the hidden honeypot; pretend success and send nothing
+    if (data.get('botcheck')) {
       form.reset();
       setStatus('Thanks! Your message has been sent.', 'success');
       return;
@@ -353,9 +359,10 @@ import { site } from '@/data/site';
       return;
     }
 
-    // Email subject line and reply-to for FormSubmit
-    data.set('_subject', `${subject} — via portfolio`);
-    data.set('_replyto', String(data.get('email') ?? ''));
+    // Web3Forms: email subject line and reply-to (the visitor's address)
+    data.set('subject', `${subject} — via portfolio`);
+    data.set('replyto', String(data.get('email') ?? ''));
+    data.delete('botcheck');
 
     const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
     submit?.setAttribute('disabled', '');
@@ -369,12 +376,8 @@ import { site } from '@/data/site';
         form.reset();
         form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
         setStatus('Thanks! Your message has been sent. I’ll get back to you soon.', 'success');
-      } else if (/activat/i.test(json.message ?? '')) {
-        // FormSubmit holds messages until the inbox owner clicks the one-time "Activate Form" email
-        console.warn('[contact form] FormSubmit:', json.message);
-        setStatusWithMailLink('The contact form is being activated, so this message couldn’t be delivered yet.', 'error');
       } else {
-        console.warn('[contact form] FormSubmit error:', res.status, json.message);
+        console.warn('[contact form] Web3Forms error:', res.status, json.message);
         setStatusWithMailLink('Sorry, the message couldn’t be sent right now.', 'error');
       }
     } catch (err) {

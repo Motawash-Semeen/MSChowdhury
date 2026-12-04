@@ -22,15 +22,13 @@ export const site = {
   /** File name visitors get when they download the CV */
   resumeFileName: 'Motawash_Semeen_CV.pdf',
   /**
-   * Contact-form delivery via FormSubmit (https://formsubmit.co): free, no account
-   * or API key. Messages are emailed to the address after /ajax/.
-   * The very first message triggers a one-time "Activate form" email to that inbox;
-   * click the link in it and every later message is delivered.
-   * Tip: after activating, FormSubmit emails you a random alias you can use in place
-   * of the address here, so the address is not visible in the page source.
-   * Set to '' to fall back to opening the visitor's email app instead.
+   * Contact form delivery via Web3Forms (https://web3forms.com): free, 250 messages/month.
+   * Get a key: enter your email on web3forms.com and the access key is emailed to you.
+   * Messages are delivered to the email you used to create the key.
+   * The key is designed to be public, so it is safe to keep in this file.
+   * Leave empty and the form opens the visitor's email app instead.
    */
-  formEndpoint: 'https://formsubmit.co/ajax/semeen.chowdhury@gmail.com',
+  web3formsKey: '6babdbd6-b2b5-4669-9470-fa6c094b7a1d',
   socials: {
     github: 'https://github.com/Motawash-Semeen',
     linkedin: 'https://www.linkedin.com/in/motawash/',
