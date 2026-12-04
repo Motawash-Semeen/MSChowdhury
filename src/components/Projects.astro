@@ -1,9 +1,22 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { projects, projectCategories } from '@/data/projects';
 import { site } from '@/data/site';
 
-const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend: 'layers' } as const;
+const INITIAL = 9;
+
+/** Very small syntax tint for the code-window covers. */
+const tint = (line: string) => {
+  const esc = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  if (/^\s*(#|\/\/)/.test(line)) return `<span class="t-c">${esc}</span>`;
+  if (/^\s*[✔✓]/.test(line)) return `<span class="t-ok">${esc}</span>`;
+  if (/^\$ /.test(line)) return `<span class="t-p">$</span> ${esc.slice(2)}`;
+  return esc
+    .replace(/(&#39;|'[^']*'|"[^"]*")/g, '<span class="t-s">$1</span>')
+    .replace(/\b(public|function|return|const|export|foreach|as|server|listen|location|new)\b/g, '<span class="t-k">$1</span>')
+    .replace(/(\$[a-zA-Z_]+)/g, '<span class="t-v">$1</span>');
+};
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-title">
@@ -12,7 +25,7 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
       <header class="section-head" data-reveal>
         <span class="eyebrow">Side projects & open source</span>
         <h2 id="projects-title">Things I’ve built on my own time</h2>
-        <p>Packages, full-stack apps and infrastructure experiments, all on GitHub.</p>
+        <p>Packages, full-stack apps, infrastructure labs and front-end builds, all open source on GitHub.</p>
       </header>
 
       <div class="filters" role="group" aria-label="Filter projects" data-reveal>
@@ -31,12 +44,47 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
 
     <ul class="project-grid" data-project-grid>
       {
-        projects.map((p) => (
-          <li class="project card" data-category={p.category} data-reveal>
-            <div class="project__thumb" aria-hidden="true">
-              <Icon name={iconFor[p.category]} size={20} />
-              <span>{p.category}</span>
-            </div>
+        projects.map((p, i) => (
+          <li
+            class="project card"
+            data-category={p.category}
+            data-extra={i >= INITIAL ? '' : undefined}
+            data-reveal
+            style={`--reveal-delay:${(i % 3) * 70}ms`}
+          >
+            <a
+              class="project__media"
+              href={p.live ?? p.repo}
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              {p.image ? (
+                <Image
+                  src={p.image}
+                  alt=""
+                  widths={[400, 640, 900]}
+                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 370px"
+                  class="project__img"
+                />
+              ) : (
+                p.code && (
+                  <div class="codewin">
+                    <div class="codewin__bar">
+                      <span class="codewin__dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span class="codewin__file">{p.code.file}</span>
+                    </div>
+                    <pre class="codewin__body"><code set:html={p.code.lines.map(tint).join('\n')} /></pre>
+                  </div>
+                )
+              )}
+              <span class="project__cat">{p.category}</span>
+            </a>
             <div class="project__body">
               <div class="project__title-row">
                 <h3 class="project__title">{p.title}</h3>
@@ -66,7 +114,10 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
       }
     </ul>
 
-    <div class="projects__more" data-reveal>
+    <div class="projects__more">
+      <button type="button" class="btn btn--ghost" data-show-more aria-expanded="false" hidden>
+        Show all {projects.length} projects
+      </button>
       <a class="btn btn--ghost" href={`${site.socials.github}?tab=repositories`} target="_blank" rel="noopener">
         <Icon name="github" /> Browse all repositories
       </a>
@@ -88,9 +139,10 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
   }
 
   .filters {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     margin-bottom: 20px;
     padding: 5px;
     border: 1px solid var(--border);
@@ -108,11 +160,15 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
     font-weight: 500;
     color: var(--muted);
     transition:
-      color 0.2s var(--ease),
-      background-color 0.2s var(--ease);
+      color 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      transform 0.2s var(--ease);
   }
   .filter:hover {
     color: var(--ink);
+  }
+  .filter:active {
+    transform: scale(0.96);
   }
   .filter.is-active {
     background: var(--ink);
@@ -126,45 +182,152 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
 
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
   .project {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     transition:
-      transform 0.3s var(--ease),
-      box-shadow 0.3s var(--ease),
-      border-color 0.3s var(--ease);
+      transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      border-color 0.35s var(--ease);
   }
   .project:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
     border-color: var(--border-strong);
   }
   .project[hidden] {
     display: none;
   }
+  .project.is-entering {
+    animation: card-in 0.5s var(--ease) both;
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
 
-  .project__thumb {
+  /* Media: screenshot or code window, always 16:10 */
+  .project__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-sunken);
+    border-bottom: 1px solid var(--border);
+  }
+  .project__media :global(.project__img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.7s var(--ease);
+  }
+  .project:hover .project__media :global(.project__img) {
+    transform: scale(1.06);
+  }
+  .project__cat {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: rgb(12 12 13 / 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .codewin {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 46px 18px 0;
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 55%),
+      linear-gradient(160deg, #17171b, #0e0e11);
+  }
+  .codewin__bar {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 22px;
-    height: 64px;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background:
-      radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0) 0 0 / 16px 16px,
-      var(--bg-sunken);
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: rgb(255 255 255 / 0.05);
   }
-  .project__thumb :global(svg) {
-    color: var(--accent);
+  .codewin__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .codewin__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .codewin__dots i:nth-child(2) {
+    background: #febc2e;
+  }
+  .codewin__dots i:nth-child(3) {
+    background: #28c840;
+  }
+  .codewin__file {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .codewin__body {
+    flex: 1;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-bottom: 0;
+    background: rgb(10 10 12 / 0.75);
+    color: #d8d6d2;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    white-space: pre;
+    overflow: hidden;
+    transition: transform 0.7s var(--ease);
+  }
+  .project:hover .codewin__body {
+    transform: translateY(-6px);
+  }
+  .codewin__body :global(.t-k) {
+    color: #ff7a93;
+  }
+  .codewin__body :global(.t-s) {
+    color: #9fe3a8;
+  }
+  .codewin__body :global(.t-v) {
+    color: #8cc8ff;
+  }
+  .codewin__body :global(.t-c) {
+    color: #7d7a75;
+  }
+  .codewin__body :global(.t-p) {
+    color: #ff7a93;
+    font-weight: 700;
+  }
+  .codewin__body :global(.t-ok) {
+    color: #4ade80;
   }
 
   .project__body {
@@ -206,11 +369,21 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
 
   .projects__more {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 12px;
     margin-top: 40px;
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 1100px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
     .filters {
       border-radius: var(--radius);
     }
@@ -219,21 +392,49 @@ const iconFor = { Laravel: 'server', Vue: 'layers', DevOps: 'terminal', Frontend
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-project-grid] > [data-category]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-grid] > [data-category]'));
+  const more = document.querySelector<HTMLButtonElement>('[data-show-more]');
+
+  let filter = 'all';
+  let expanded = false;
+
+  const render = (animate: boolean) => {
+    cards.forEach((card) => {
+      const matches = filter === 'all' || card.dataset.category === filter;
+      const allowed = expanded || filter !== 'all' || !('extra' in card.dataset);
+      const show = matches && allowed;
+      const wasHidden = card.hidden;
+      card.hidden = !show;
+      if (show) {
+        card.classList.add('is-visible');
+        if (animate && wasHidden) {
+          card.classList.remove('is-entering');
+          void card.offsetWidth; // restart animation
+          card.classList.add('is-entering');
+        }
+      }
+    });
+    if (more) more.hidden = expanded || filter !== 'all';
+  };
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      filter = btn.dataset.filter ?? 'all';
       buttons.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      cards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !show;
-        if (show) card.classList.add('is-visible');
-      });
+      cards.forEach((c) => c.classList.remove('is-entering'));
+      render(true);
     });
   });
+
+  more?.addEventListener('click', () => {
+    expanded = true;
+    more.setAttribute('aria-expanded', 'true');
+    render(true);
+  });
+
+  render(false);
 </script>

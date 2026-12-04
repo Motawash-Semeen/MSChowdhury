@@ -35,6 +35,15 @@ Copy one object in `clientProjects` (in `src/data/projects.ts`) and edit it:
 },
 ```
 
+### Add a side project
+
+Add an object to `projects` in `src/data/projects.ts`. Every card shows an image:
+
+- **Screenshot:** save a 1280×800 image in `src/assets/projects/`, import it at the top of the file and set `image: myImport`.
+- **No UI (package, server, CLI):** set `code: { file: 'terminal', lines: ['$ composer require …'] }` and the card shows a code window instead.
+
+The first 9 projects show by default; the rest appear under **Show all**.
+
 ### Replace the résumé
 
 Overwrite `public/resume.pdf` with your latest CV, keeping the same file name.
