@@ -1,0 +1,76 @@
+# MS Chowdhury — Portfolio
+
+Personal portfolio of **Motawash Semeen Chowdhury**, Software Engineer at Business Automation Ltd.
+
+**Live:** https://motawash-semeen.github.io/MSChowdhury/
+
+Built with [Astro](https://astro.build): static HTML, very little JavaScript, optimised images, dark and light themes, and SEO metadata. It deploys to GitHub Pages automatically on every push to `main`.
+
+## Editing content
+
+All content lives in `src/data/`, so you never need to touch the components to update the site:
+
+| File | What it controls |
+| --- | --- |
+| `src/data/site.ts` | Name, headline, intro, email, social links, hero stats, contact-form endpoint |
+| `src/data/projects.ts` | **Government/client work** (BIDA, BHTPA, a2i, BCSIS, SDG, …) and **side projects** |
+| `src/data/resume.ts` | Experience, education, training, skills, certificates, testimonials |
+
+### Add a government / client project
+
+Copy one object in `clientProjects` (in `src/data/projects.ts`) and edit it:
+
+```ts
+{
+  code: 'BEZA',                       // big label on the card
+  name: 'One Stop Service',
+  client: 'Bangladesh Economic Zones Authority',
+  summary: 'One or two sentences…',
+  highlights: ['Point one', 'Point two'],
+  role: 'What you did',
+  stack: ['Laravel', 'MySQL'],
+  url: 'https://example.gov.bd',      // optional
+  hue: 30,                            // 0–360, colour of the card artwork
+  year: '2025 — Present',
+},
+```
+
+### Replace the résumé
+
+Overwrite `public/resume.pdf` with your latest CV, keeping the same file name.
+
+### Make the contact form deliver email
+
+By default the form opens the visitor's email app with the message filled in. To receive messages directly, create a free form at [formspree.io](https://formspree.io) and paste its endpoint into `formEndpoint` in `src/data/site.ts`.
+
+## Local development
+
+Requires Node.js 20.3 or newer.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321/MSChowdhury/
+npm run build     # type-check + production build into dist/
+npm run preview   # serve the production build
+```
+
+## Deployment (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
+
+One-time setup: in the GitHub repo go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+
+To use a custom domain later, set `site` to your domain and `base` to `'/'` in `astro.config.mjs`, then add the domain under Settings → Pages.
+
+## Project structure
+
+```
+src/
+  assets/       images (optimised to WebP at build time)
+  components/   one component per page section
+  data/         ← all editable content
+  layouts/      HTML shell, SEO tags, theme script
+  pages/        index and 404
+  styles/       design tokens and shared styles
+public/         files served as-is (favicon, résumé, robots.txt)
+```

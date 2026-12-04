@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://motawash-semeen.github.io/MSChowdhury/sitemap.xml

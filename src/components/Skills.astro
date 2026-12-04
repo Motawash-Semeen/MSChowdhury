@@ -1,0 +1,87 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { skills } from '@/data/resume';
+
+const icons: IconName[] = ['server', 'layers', 'database', 'terminal'];
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">Toolkit</span>
+      <h2 id="skills-title">Skills & technologies</h2>
+      <p>A Laravel-first stack, with the front-end and infrastructure skills to ship features end to end.</p>
+    </header>
+
+    <ul class="skills">
+      {
+        skills.map((s, i) => (
+          <li class="skill card" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="skill__icon">
+              <Icon name={icons[i % icons.length]!} />
+            </span>
+            <h3 class="skill__group">{s.group}</h3>
+            <ul class="skill__items">
+              {s.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .skill {
+    padding: 24px;
+  }
+  .skill__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .skill__group {
+    margin: 18px 0 14px;
+    font-size: 18px;
+  }
+  .skill__items {
+    display: grid;
+    gap: 9px;
+  }
+  .skill__items li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .skill__items li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  @media (max-width: 960px) {
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .skills {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

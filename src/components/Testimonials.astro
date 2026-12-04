@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { testimonials } from '@/data/resume';
+
+const initials = (name: string) =>
+  name
+    .replace(/^Md\.\s*/i, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+---
+
+<section class="section" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">Kind words</span>
+      <h2 id="testimonials-title">What people say</h2>
+    </header>
+
+    <ul class="quotes">
+      {
+        testimonials.map((t, i) => (
+          <li class="quote card" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <Icon name="quote" size={28} class="quote__mark" />
+            <blockquote class="quote__text">
+              <p>{t.quote}</p>
+            </blockquote>
+            <figure class="quote__person">
+              {t.avatar ? (
+                <Image src={t.avatar} alt="" width={88} height={88} class="quote__avatar" />
+              ) : (
+                <span class="quote__avatar quote__avatar--initials" aria-hidden="true">
+                  {initials(t.name)}
+                </span>
+              )}
+              <figcaption>
+                {t.url ? (
+                  <a href={t.url} target="_blank" rel="noopener" class="quote__name">
+                    {t.name}
+                  </a>
+                ) : (
+                  <span class="quote__name">{t.name}</span>
+                )}
+                <span class="quote__title">{t.title}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+  }
+  .quote :global(.quote__mark) {
+    color: var(--accent);
+  }
+  .quote__text {
+    margin: 0;
+    flex: 1;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .quote__person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .quote__avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .quote__avatar--initials {
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .quote__person figcaption {
+    display: grid;
+  }
+  .quote__name {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  a.quote__name:hover {
+    color: var(--accent);
+  }
+  .quote__title {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 900px) {
+    .quotes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
