@@ -44,7 +44,7 @@ Add an object to `projects` in `src/data/projects.ts`. Every card shows an image
 
 The first 9 projects show by default; the rest appear under **Show all**.
 
-### Replace the résumé
+### Replace the resume (CV)
 
 Overwrite `public/resume.pdf` with your latest CV, keeping the same file name.
 
@@ -81,5 +81,5 @@ src/
   layouts/      HTML shell, SEO tags, theme script
   pages/        index and 404
   styles/       design tokens and shared styles
-public/         files served as-is (favicon, résumé, robots.txt)
+public/         files served as-is (favicon, resume, robots.txt)
 ```

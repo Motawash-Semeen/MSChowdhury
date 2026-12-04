@@ -4,6 +4,10 @@ import icpcCert from '@/assets/certificates/icpc.png';
 import fullstackCert from '@/assets/certificates/fullstack-js.png';
 import oopCert from '@/assets/certificates/oop.png';
 import wordpressCert from '@/assets/certificates/wordpress.png';
+import mlCert from '@/assets/certificates/ibm-machine-learning.webp';
+import ictOlympiadCert from '@/assets/certificates/ict-olympiad.webp';
+import databaseCert from '@/assets/certificates/database-engineering.webp';
+import laravelCert from '@/assets/certificates/php-laravel.webp';
 import ferdousur from '@/assets/people/ferdousur-rahman.jpg';
 import mahadi from '@/assets/people/hasan-mahadi.png';
 
@@ -65,6 +69,8 @@ export const education = [
 ];
 
 export const training = [
+  { name: 'Machine Learning with Python', org: 'IBM · Coursera', year: '2025' },
+  { name: 'Fundamentals of Database Engineering', org: 'Business Automation Skill Development Center', year: '2024' },
   { name: 'PHP with Laravel Framework', org: 'BASIS SEIP · PencilBox', year: '2023' },
   { name: 'Full-Stack JavaScript', org: 'MSB Academy', year: '2022' },
   { name: 'Responsive Web Design', org: 'Creative IT Institute', year: '2021' },
@@ -96,10 +102,28 @@ export const skills = [
 export interface Certificate {
   title: string;
   issuer: string;
+  year?: string;
   image: ImageMetadata;
+  /** Public verification link, if the issuer provides one */
+  verify?: string;
 }
 
 export const certificates: Certificate[] = [
+  {
+    title: 'Machine Learning with Python',
+    issuer: 'IBM · Coursera',
+    year: '2025',
+    image: mlCert,
+    verify: 'https://coursera.org/verify/UJ19QTABMQI0',
+  },
+  { title: 'ICT Olympiad — Quarter-final Winner', issuer: 'ICT Olympiad Bangladesh, Season 2', year: '2025', image: ictOlympiadCert },
+  {
+    title: 'Fundamentals of Database Engineering',
+    issuer: 'Business Automation Ltd.',
+    year: '2024',
+    image: databaseCert,
+  },
+  { title: 'PHP with Laravel Framework', issuer: 'BASIS · SEIP · PencilBox (240 hrs)', year: '2023', image: laravelCert },
   { title: 'Responsive Web Design', issuer: 'Creative IT Institute', image: responsiveCert },
   { title: 'Full-Stack JavaScript', issuer: 'MSB Academy', image: fullstackCert },
   { title: 'ICPC Preliminary — 121st place', issuer: 'ICPC Dhaka Regional', image: icpcCert },

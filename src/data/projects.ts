@@ -12,6 +12,10 @@ import gymnasium from '@/assets/projects/gymnasium.webp';
 import hardRock from '@/assets/projects/hard-rock.webp';
 import simpleBlog from '@/assets/projects/simple-blog.webp';
 import speedTyper from '@/assets/projects/speed-typer.webp';
+import bidaShot from '@/assets/work/bida.webp';
+import bhtpaShot from '@/assets/work/bhtpa.webp';
+import a2iShot from '@/assets/work/a2i.webp';
+import sdgShot from '@/assets/work/sdg.webp';
 
 /* ------------------------------------------------------------------ */
 /*  Professional work — e-government & enterprise platforms            */
@@ -35,6 +39,8 @@ export interface ClientProject {
   url?: string;
   /** Hue (0–360) used for the generated card artwork */
   hue: number;
+  /** Screenshot of the live platform (optional — falls back to generated artwork) */
+  image?: ImageMetadata;
   year: string;
 }
 
@@ -58,12 +64,13 @@ export const clientProjects: ClientProject[] = [
     role: 'Full-stack development: new service modules, feature enhancements and production bug fixes.',
     stack: ['Laravel', 'PHP', 'MySQL', 'jQuery', 'Bootstrap'],
     url: 'https://bidaquickserv.org',
+    image: bidaShot,
     hue: 152,
     year: '2024 — Present',
   },
   {
     code: 'BHTPA',
-    name: 'Hi-Tech Park Service Portal',
+    name: 'One Stop Service Portal',
     client: 'Bangladesh Hi-Tech Park Authority',
     summary:
       'Digital services for companies investing in Bangladesh’s hi-tech parks, from space allocation to licensing and compliance.',
@@ -74,7 +81,8 @@ export const clientProjects: ClientProject[] = [
     ],
     role: 'Built and maintained application modules, approval workflows and reports.',
     stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
-    url: 'https://bhtpa.gov.bd',
+    url: 'https://ossbhtpa.gov.bd',
+    image: bhtpaShot,
     hue: 212,
     year: '2024 — Present',
   },
@@ -92,6 +100,7 @@ export const clientProjects: ClientProject[] = [
     role: 'Developed features and integrations as part of the delivery team.',
     stack: ['Laravel', 'Vue.js', 'MySQL', 'REST APIs'],
     url: 'https://a2i.gov.bd',
+    image: a2iShot,
     hue: 18,
     year: '2024 — Present',
   },
@@ -125,6 +134,7 @@ export const clientProjects: ClientProject[] = [
     role: 'Worked on data-management features, dashboards and fixes.',
     stack: ['Laravel', 'PHP', 'MySQL', 'Chart.js'],
     url: 'https://sdg.gov.bd',
+    image: sdgShot,
     hue: 196,
     year: '2024 — Present',
   },
