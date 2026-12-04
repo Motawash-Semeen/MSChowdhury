@@ -25,8 +25,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           ))
         }
         <li class="nav__mobile-cta">
-          <a href={`${base}/${site.resume}`} class="btn btn--accent" download>
-            <Icon name="download" /> Download CV
+          <a href={`${base}/${site.resume}`} class="btn btn--accent resume-btn" download data-resume>
+            <span class="resume-btn__icon" aria-hidden="true">
+              <Icon name="download" class="resume-btn__dl" />
+              <Icon name="check" class="resume-btn__ok" />
+            </span>
+            <span data-resume-label>Download CV</span>
           </a>
         </li>
       </ul>
@@ -37,8 +41,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <Icon name="sun" class="theme-toggle__sun" />
         <Icon name="moon" class="theme-toggle__moon" />
       </button>
-      <a href={`${base}/${site.resume}`} class="btn btn--sm header__resume" download>
-        Resume <Icon name="download" />
+      <a href={`${base}/${site.resume}`} class="btn btn--sm header__resume resume-btn resume-btn--attn" download data-resume>
+        <span data-resume-label>Resume</span>
+        <span class="resume-btn__icon" aria-hidden="true">
+          <Icon name="download" class="resume-btn__dl" />
+          <Icon name="check" class="resume-btn__ok" />
+        </span>
       </a>
       <button
         class="icon-btn menu-toggle"
@@ -207,6 +215,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       width: 100%;
     }
   }
+
+  @media (max-width: 600px) {
+    .header__inner {
+      height: 64px;
+    }
+    .nav__list {
+      inset: 64px 0 auto 0;
+    }
+    .brand__mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .brand__name {
+      font-size: 15px;
+    }
+    .nav__link {
+      padding: 12px;
+      font-size: 16px;
+    }
+  }
 </style>
 
 <script>
@@ -236,6 +266,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
   header.querySelectorAll('.nav__list a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+  // Resume buttons: confirm the download with a quick check-mark state
+  document.querySelectorAll<HTMLAnchorElement>('[data-resume]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-resume-label]');
+    const original = label?.textContent ?? '';
+    let timer: number | undefined;
+    btn.addEventListener('click', () => {
+      btn.classList.add('is-done');
+      if (label) label.textContent = 'Downloading';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.classList.remove('is-done');
+        if (label) label.textContent = original;
+      }, 2200);
+    });
+  });
 
   // Theme toggle
   themeBtn.addEventListener('click', () => {

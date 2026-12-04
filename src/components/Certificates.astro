@@ -193,4 +193,30 @@ import { certificates } from '@/data/resume';
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 620px) {
+    .certs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cert__body {
+      padding: 10px 12px 12px;
+    }
+    .cert__title {
+      font-size: 13px;
+    }
+    .cert__issuer {
+      font-size: 11.5px;
+    }
+    .cert__year {
+      left: 8px;
+      top: 8px;
+      font-size: 10px;
+      padding: 3px 8px;
+    }
+    .cert-modal__caption {
+      font-size: 13px;
+      padding: 12px 14px 14px;
+    }
+  }
 </style>

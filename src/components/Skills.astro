@@ -84,4 +84,30 @@ const icons: IconName[] = ['server', 'layers', 'database', 'terminal'];
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 600px) {
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .skill {
+      padding: 16px;
+    }
+    .skill__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+    .skill__group {
+      margin: 12px 0 10px;
+      font-size: 15.5px;
+    }
+    .skill__items {
+      gap: 7px;
+    }
+    .skill__items li {
+      font-size: 13px;
+      gap: 8px;
+    }
+  }
 </style>

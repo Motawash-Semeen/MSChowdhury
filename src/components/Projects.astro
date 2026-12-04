@@ -388,6 +388,55 @@ const tint = (line: string) => {
       border-radius: var(--radius);
     }
   }
+
+  @media (max-width: 600px) {
+    .projects__head {
+      margin-bottom: 24px;
+    }
+    /* Filter chips scroll sideways instead of wrapping onto several lines */
+    .filters {
+      flex-wrap: nowrap;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-radius: 999px;
+    }
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+    .filter {
+      flex: none;
+      height: 34px;
+      padding-inline: 12px;
+      font-size: 13.5px;
+    }
+    .project-grid {
+      gap: 16px;
+    }
+    .project__body {
+      padding: 16px 18px 18px;
+      gap: 8px;
+    }
+    .project__title {
+      font-size: 16.5px;
+    }
+    .project__desc {
+      font-size: 14px;
+    }
+    .codewin {
+      padding: 40px 14px 0;
+    }
+    .codewin__body {
+      font-size: 10.5px;
+      padding: 12px 14px;
+    }
+    .projects__more {
+      margin-top: 28px;
+    }
+    .projects__more .btn {
+      width: 100%;
+    }
+  }
 </style>
 
 <script>

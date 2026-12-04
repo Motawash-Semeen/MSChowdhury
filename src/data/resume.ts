@@ -33,7 +33,7 @@ export const experience: Role[] = [
     period: 'Jan 2024 — Present',
     current: true,
     points: [
-      'Develop and maintain national e-government platforms for BIDA, BHTPA, a2i, BCSIS and the SDG Tracker.',
+      'Develop and maintain national e-government platforms for BIDA, BHTPA, BanglaBiz, a2i, BSCIC and the SDG Tracker.',
       'Ship new service modules end-to-end: database design, Laravel back end, and responsive front end.',
       'Investigate and resolve production issues across high-traffic public services.',
       'Collaborate with QA, business analysts and government stakeholders on requirements and releases.',

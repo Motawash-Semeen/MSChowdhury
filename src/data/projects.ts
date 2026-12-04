@@ -12,10 +12,12 @@ import gymnasium from '@/assets/projects/gymnasium.webp';
 import hardRock from '@/assets/projects/hard-rock.webp';
 import simpleBlog from '@/assets/projects/simple-blog.webp';
 import speedTyper from '@/assets/projects/speed-typer.webp';
-import bidaShot from '@/assets/work/bida.webp';
-import bhtpaShot from '@/assets/work/bhtpa.webp';
-import a2iShot from '@/assets/work/a2i.webp';
+import bidaLogo from '@/assets/work/bida.webp';
+import bhtpaLogo from '@/assets/work/bhtpa.webp';
+import a2iLogo from '@/assets/work/a2i.webp';
 import sdgShot from '@/assets/work/sdg.webp';
+import bscicLogo from '@/assets/work/bscic.webp';
+import banglabizLogo from '@/assets/work/banglabiz.webp';
 
 /* ------------------------------------------------------------------ */
 /*  Professional work — e-government & enterprise platforms            */
@@ -39,8 +41,10 @@ export interface ClientProject {
   url?: string;
   /** Hue (0–360) used for the generated card artwork */
   hue: number;
-  /** Screenshot of the live platform (optional — falls back to generated artwork) */
+  /** Logo or screenshot (optional — falls back to generated artwork) */
   image?: ImageMetadata;
+  /** Set true when `image` is a logo: shown clean, without the dark overlay and code label */
+  logo?: boolean;
   year: string;
 }
 
@@ -64,7 +68,8 @@ export const clientProjects: ClientProject[] = [
     role: 'Full-stack development: new service modules, feature enhancements and production bug fixes.',
     stack: ['Laravel', 'PHP', 'MySQL', 'jQuery', 'Bootstrap'],
     url: 'https://bidaquickserv.org',
-    image: bidaShot,
+    image: bidaLogo,
+    logo: true,
     hue: 152,
     year: '2024 — Present',
   },
@@ -82,9 +87,30 @@ export const clientProjects: ClientProject[] = [
     role: 'Built and maintained application modules, approval workflows and reports.',
     stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
     url: 'https://ossbhtpa.gov.bd',
-    image: bhtpaShot,
+    image: bhtpaLogo,
+    logo: true,
     hue: 212,
     year: '2024 — Present',
+  },
+  {
+    code: 'BanglaBiz',
+    name: 'National Single Digital Gateway',
+    client: 'BIDA × JICA — Government of Bangladesh',
+    summary:
+      'One portal for investors and businesses: approvals from multiple agencies, sector guidance and single sign-on into each agency’s One Stop Service.',
+    highlights: [
+      'Unified entry point for business services from BIDA, BEZA, BEPZA, BHTPA, BSCIC and more',
+      'Single sign-on between BanglaBiz and agency OSS systems',
+      'Integrated approvals such as registrations and clearances',
+      '“Know Your Approvals” guidance for sector-specific requirements',
+    ],
+    role: 'Worked on integrations between BanglaBiz and agency OSS platforms, plus feature development.',
+    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'SSO'],
+    url: 'https://banglabiz.gov.bd',
+    image: banglabizLogo,
+    logo: true,
+    hue: 160,
+    year: '2025 — Present',
   },
   {
     code: 'a2i',
@@ -100,24 +126,29 @@ export const clientProjects: ClientProject[] = [
     role: 'Developed features and integrations as part of the delivery team.',
     stack: ['Laravel', 'Vue.js', 'MySQL', 'REST APIs'],
     url: 'https://a2i.gov.bd',
-    image: a2iShot,
+    image: a2iLogo,
+    logo: true,
     hue: 18,
     year: '2024 — Present',
   },
   {
-    code: 'BCSIS',
-    name: 'BCSIS Information System',
-    client: 'Government of Bangladesh',
+    code: 'BSCIC',
+    name: 'Online Service Platform',
+    client: 'Bangladesh Small and Cottage Industries Corporation',
     summary:
-      'Centralised information system for managing records, applications and reporting across departments.',
+      'Digital services for small and cottage industry entrepreneurs: registrations, industrial-estate plot applications and support services, online.',
     highlights: [
-      'Record management with granular role-based access',
-      'Search, filtering and exportable reports for administrators',
-      'Data-entry forms with server-side validation',
+      'Online application and tracking for entrepreneur services',
+      'Officer desks to review, forward and approve applications',
+      'Document upload and certificate generation',
+      'Reports for administrators across regional offices',
     ],
-    role: 'Implemented modules, reports and validation logic.',
+    role: 'Developed service modules, approval workflows and production fixes.',
     stack: ['Laravel', 'PHP', 'MySQL', 'jQuery'],
-    hue: 266,
+    url: 'https://bscic.gov.bd',
+    image: bscicLogo,
+    logo: true,
+    hue: 232,
     year: '2024 — Present',
   },
   {

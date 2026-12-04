@@ -70,4 +70,23 @@ const year = new Date().getFullYear();
   .footer__social :global(.footer__top) {
     transform: rotate(-45deg);
   }
+
+  @media (max-width: 600px) {
+    .footer {
+      padding-block: 24px;
+    }
+    .footer__inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 16px;
+    }
+    .footer__nav {
+      justify-content: center;
+      font-size: 13.5px;
+    }
+    .footer__copy {
+      font-size: 13px;
+      order: 3;
+    }
+  }
 </style>
