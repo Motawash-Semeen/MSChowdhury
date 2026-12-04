@@ -48,9 +48,15 @@ The first 9 projects show by default; the rest appear under **Show all**.
 
 Overwrite `public/resume.pdf` with your latest CV, keeping the same file name.
 
-### Make the contact form deliver email
+### Contact form (free email delivery)
 
-By default the form opens the visitor's email app with the message filled in. To receive messages directly, create a free form at [formspree.io](https://formspree.io) and paste its endpoint into `formEndpoint` in `src/data/site.ts`.
+The form sends messages through [FormSubmit](https://formsubmit.co), which is free and needs no account or API key. The address it delivers to is set in `formEndpoint` in `src/data/site.ts`.
+
+**One-time activation:** the first message sent from the live site triggers an "Activate Form" email from FormSubmit to that inbox. Click the button in it once; from then on every message is delivered. Check your spam folder if it does not arrive.
+
+- **Hide your address (optional):** after activating, FormSubmit emails you a random alias. Replace the email in `formEndpoint` with that alias so the address is not visible in the page source.
+- **Spam protection:** a hidden honeypot field silently drops bot submissions.
+- **Fallback:** if sending fails, the visitor's email app opens with the message filled in. Set `formEndpoint` to '' to always use that instead.
 
 ## Local development
 

@@ -18,11 +18,15 @@ export const site = {
     'Motawash Semeen Chowdhury is a Dhaka-based software engineer building Laravel and Vue applications, including e-government platforms for BIDA, BHTPA, BanglaBiz, a2i, BSCIC and the SDG Tracker.',
   resume: 'resume.pdf',
   /**
-   * Optional: paste a Formspree (https://formspree.io) or similar endpoint here
-   * to receive contact-form messages by email. Left empty, the form opens the
-   * visitor's email app with the message pre-filled instead.
+   * Contact-form delivery via FormSubmit (https://formsubmit.co): free, no account
+   * or API key. Messages are emailed to the address after /ajax/.
+   * The very first message triggers a one-time "Activate form" email to that inbox;
+   * click the link in it and every later message is delivered.
+   * Tip: after activating, FormSubmit emails you a random alias you can use in place
+   * of the address here, so the address is not visible in the page source.
+   * Set to '' to fall back to opening the visitor's email app instead.
    */
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/semeen.chowdhury@gmail.com',
   socials: {
     github: 'https://github.com/Motawash-Semeen',
     linkedin: 'https://www.linkedin.com/in/motawash/',

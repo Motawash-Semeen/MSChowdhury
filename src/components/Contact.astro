@@ -62,6 +62,12 @@ import { site } from '@/data/site';
           <span class="field__label">Message</span>
           <textarea class="field__input" name="message" rows="5" required></textarea>
         </label>
+        <!-- FormSubmit options: email layout and a hidden honeypot that bots fill in -->
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form__trap" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+        </div>
         <div class="form__footer">
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
           <button type="submit" class="btn btn--accent">
@@ -195,6 +201,18 @@ import { site } from '@/data/site';
   .field__input[aria-invalid='true'] {
     border-color: var(--accent);
   }
+  /* Honeypot: visually hidden but still in the DOM for bots */
+  .form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form[aria-busy='true'] .btn {
+    opacity: 0.7;
+    cursor: progress;
+  }
   .form__footer {
     display: flex;
     align-items: center;
@@ -296,27 +314,49 @@ import { site } from '@/data/site';
 
     const data = new FormData(form);
     const endpoint = form.dataset.endpoint;
+    const name = String(data.get('name') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim() || `Portfolio message from ${name}`;
 
-    if (endpoint) {
-      const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
-      submit?.setAttribute('disabled', '');
-      setStatus('Sending…');
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        setStatus('Thanks! Your message has been sent.', 'success');
-      } catch {
-        setStatus(`Something went wrong. Please email me directly at ${form.dataset.email}.`, 'error');
-      } finally {
-        submit?.removeAttribute('disabled');
-      }
+    const openMailApp = () => {
+      const body = `${data.get('message')}\n\n— ${name} (${data.get('email')})`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
+    // Bots fill the hidden honeypot; pretend success and send nothing
+    if (String(data.get('_honey') ?? '') !== '') {
+      form.reset();
+      setStatus('Thanks! Your message has been sent.', 'success');
       return;
     }
 
-    const subject = String(data.get('subject') || `Hello from ${data.get('name')}`);
-    const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
-    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus('Opening your email app…', 'success');
+    if (!endpoint) {
+      openMailApp();
+      setStatus('Opening your email app…', 'success');
+      return;
+    }
+
+    // Email subject line and reply-to for FormSubmit
+    data.set('_subject', `${subject} — via portfolio`);
+    data.set('_replyto', String(data.get('email') ?? ''));
+
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
+    submit?.setAttribute('disabled', '');
+    form.setAttribute('aria-busy', 'true');
+    setStatus('Sending…');
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const json: { success?: string | boolean; message?: string } = await res.json().catch(() => ({}));
+      const ok = res.ok && (json.success === true || json.success === 'true');
+      if (!ok) throw new Error(json.message || String(res.status));
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      setStatus('Thanks! Your message has been sent. I’ll get back to you soon.', 'success');
+    } catch {
+      setStatus('Couldn’t send right now, so your email app is opening with the message filled in.', 'error');
+      openMailApp();
+    } finally {
+      submit?.removeAttribute('disabled');
+      form.removeAttribute('aria-busy');
+    }
   });
 </script>
