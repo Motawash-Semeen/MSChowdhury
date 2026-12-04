@@ -26,19 +26,23 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    title: 'Software Engineer',
+    title: 'Programmer',
     company: 'Business Automation Ltd.',
     companyUrl: 'https://ba-systems.com',
     location: 'Mirpur DOHS, Dhaka',
     period: 'Jan 2024 — Present',
     current: true,
     points: [
-      'Develop and maintain national e-government platforms for BIDA, BHTPA, BanglaBiz, a2i, BSCIC and the SDG Tracker.',
-      'Ship new service modules end-to-end: database design, Laravel back end, and responsive front end.',
-      'Investigate and resolve production issues across high-traffic public services.',
-      'Collaborate with QA, business analysts and government stakeholders on requirements and releases.',
+      'Led full-stack development for government and financial-sector projects (BIDA, BHTPA, BanglaBiz, a2i, BSCIC, SDG Tracker), from requirement analysis to deployment.',
+      'Architected secure RESTful APIs in Laravel with OWASP Top Ten protections, achieving VAPT compliance.',
+      'Designed optimised MySQL and Redis schemas and caching strategies, reducing query times.',
+      'Built automated Laravel task schedulers for recurring version updates and background jobs across BIDA and BHTPA.',
+      'Developed Python integration services on BIDA for two-way data exchange with the MOHA project.',
+      'Built REST API endpoints that let an internal machine-learning service ingest, process and return data.',
+      'Built a Python Flask API for the A2i Dashboard that publishes and consumes data via RabbitMQ for asynchronous sync.',
+      'Developed the OSSP Portal with a FastAPI back end and React front end; reviewed code and mentored teammates.',
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'Vue.js', 'jQuery', 'Git'],
+    stack: ['Laravel', 'PHP', 'Python', 'FastAPI', 'Flask', 'MySQL', 'Redis', 'RabbitMQ', 'React', 'Vue.js'],
   },
   {
     title: 'Freelance Front-end Developer',
@@ -70,10 +74,23 @@ export const education = [
 
 export const training = [
   { name: 'Machine Learning with Python', org: 'IBM · Coursera', year: '2025' },
+  { name: 'Vue.js — The Complete Guide', org: 'Business Automation Ltd.', year: '2024' },
   { name: 'Fundamentals of Database Engineering', org: 'Business Automation Skill Development Center', year: '2024' },
   { name: 'PHP with Laravel Framework', org: 'BASIS SEIP · PencilBox', year: '2023' },
   { name: 'Full-Stack JavaScript', org: 'MSB Academy', year: '2022' },
   { name: 'Responsive Web Design', org: 'Creative IT Institute', year: '2021' },
+];
+
+/* ----------------------------- Research ----------------------------- */
+
+export const research = [
+  {
+    title: 'Real-Time Lane and Object Detection for Autonomous Vehicles',
+    org: 'Daffodil International University',
+    summary:
+      'Designed and implemented a real-time perception pipeline for autonomous driving, covering road-lane detection and object detection with YOLOv5 and CNN-based models.',
+    tags: ['Computer vision', 'YOLOv5', 'CNN', 'Python'],
+  },
 ];
 
 /* ------------------------------ Skills ------------------------------ */
@@ -81,19 +98,19 @@ export const training = [
 export const skills = [
   {
     group: 'Back end',
-    items: ['PHP 8', 'Laravel', 'REST APIs', 'Queues & Jobs', 'Pest / PHPUnit', 'Laravel Reverb'],
+    items: ['PHP 8', 'Laravel', 'Python', 'FastAPI', 'Flask', 'REST APIs', 'Queues & Jobs', 'Pest / PHPUnit'],
   },
   {
     group: 'Front end',
     items: ['JavaScript', 'Vue 3', 'React', 'Blade', 'Tailwind CSS', 'Bootstrap', 'jQuery'],
   },
   {
-    group: 'Data',
-    items: ['MySQL', 'Redis', 'Query optimisation', 'Eloquent ORM'],
+    group: 'Data & messaging',
+    items: ['MySQL', 'Redis', 'RabbitMQ', 'Query optimisation', 'Eloquent ORM'],
   },
   {
     group: 'DevOps & tools',
-    items: ['Git & GitHub', 'GitHub Actions', 'Docker', 'AWS EC2', 'Nginx', 'Linux'],
+    items: ['Git & GitHub', 'GitHub Actions', 'Docker', 'Keycloak (SSO)', 'AWS EC2', 'Nginx', 'Linux'],
   },
 ] as const;
 
@@ -126,7 +143,7 @@ export const certificates: Certificate[] = [
   { title: 'PHP with Laravel Framework', issuer: 'BASIS · SEIP · PencilBox (240 hrs)', year: '2023', image: laravelCert },
   { title: 'Responsive Web Design', issuer: 'Creative IT Institute', image: responsiveCert },
   { title: 'Full-Stack JavaScript', issuer: 'MSB Academy', image: fullstackCert },
-  { title: 'ICPC Preliminary — 121st place', issuer: 'ICPC Dhaka Regional', image: icpcCert },
+  { title: 'ICPC Preliminary — 86th place (team leader)', issuer: 'ICPC Dhaka Regional', year: '2020', image: icpcCert },
   { title: 'Thinking in OOP', issuer: 'Online course', image: oopCert },
   { title: 'WordPress Theme Customization', issuer: 'Online course', image: wordpressCert },
 ];

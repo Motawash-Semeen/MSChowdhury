@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { experience, education, training } from '@/data/resume';
+import { experience, education, training, research } from '@/data/resume';
 ---
 
 <section class="section" id="experience" aria-labelledby="experience-title">
@@ -81,6 +81,25 @@ import { experience, education, training } from '@/data/resume';
         <a href="#certificates" class="link-arrow side-card__link">
           View certificates <Icon name="arrow-right" />
         </a>
+      </div>
+      <div class="side-card card" data-reveal style="--reveal-delay: 160ms">
+        <h3 class="side-card__title">Research</h3>
+        <ul class="side-list">
+          {
+            research.map((r) => (
+              <li>
+                <p class="side-list__main">{r.title}</p>
+                <p class="side-list__sub">{r.org}</p>
+                <p class="side-list__desc">{r.summary}</p>
+                <ul class="chips side-list__tags">
+                  {r.tags.map((t) => (
+                    <li class="chip">{t}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </div>
@@ -223,6 +242,15 @@ import { experience, education, training } from '@/data/resume';
     margin-top: 2px;
     color: var(--muted);
     font-size: 14px;
+  }
+  .side-list__desc {
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .side-list__tags {
+    margin-top: 10px;
   }
   .side-card__link {
     margin-top: 20px;

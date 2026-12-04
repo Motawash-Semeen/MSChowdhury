@@ -232,6 +232,13 @@ import { site } from '@/data/site';
   .form__status[data-state='success'] {
     color: var(--success);
   }
+  .form__status :global(.form__status-link) {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
 
   @media (max-width: 900px) {
     .contact__panel {
@@ -317,9 +324,20 @@ import { site } from '@/data/site';
     const name = String(data.get('name') ?? '').trim();
     const subject = String(data.get('subject') ?? '').trim() || `Portfolio message from ${name}`;
 
+    const mailtoHref = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      `${data.get('message')}\n\n— ${name} (${data.get('email')})`,
+    )}`;
     const openMailApp = () => {
-      const body = `${data.get('message')}\n\n— ${name} (${data.get('email')})`;
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoHref;
+    };
+    /** Show a message with an "email me instead" link (no surprise redirects) */
+    const setStatusWithMailLink = (msg: string, state: 'error' | 'success' | '') => {
+      setStatus(msg + ' ', state);
+      const link = document.createElement('a');
+      link.href = mailtoHref;
+      link.textContent = 'Email me instead';
+      link.className = 'form__status-link';
+      status?.append(link);
     };
 
     // Bots fill the hidden honeypot; pretend success and send nothing
@@ -347,13 +365,21 @@ import { site } from '@/data/site';
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       const json: { success?: string | boolean; message?: string } = await res.json().catch(() => ({}));
       const ok = res.ok && (json.success === true || json.success === 'true');
-      if (!ok) throw new Error(json.message || String(res.status));
-      form.reset();
-      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-      setStatus('Thanks! Your message has been sent. I’ll get back to you soon.', 'success');
-    } catch {
-      setStatus('Couldn’t send right now, so your email app is opening with the message filled in.', 'error');
-      openMailApp();
+      if (ok) {
+        form.reset();
+        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+        setStatus('Thanks! Your message has been sent. I’ll get back to you soon.', 'success');
+      } else if (/activat/i.test(json.message ?? '')) {
+        // FormSubmit holds messages until the inbox owner clicks the one-time "Activate Form" email
+        console.warn('[contact form] FormSubmit:', json.message);
+        setStatusWithMailLink('The contact form is being activated, so this message couldn’t be delivered yet.', 'error');
+      } else {
+        console.warn('[contact form] FormSubmit error:', res.status, json.message);
+        setStatusWithMailLink('Sorry, the message couldn’t be sent right now.', 'error');
+      }
+    } catch (err) {
+      console.warn('[contact form] Network error:', err);
+      setStatusWithMailLink('Sorry, the message couldn’t be sent (network problem).', 'error');
     } finally {
       submit?.removeAttribute('disabled');
       form.removeAttribute('aria-busy');

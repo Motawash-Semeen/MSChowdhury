@@ -6,7 +6,7 @@ import { site } from '@/data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const words = site.headline.split(' ');
-const tech = ['Laravel', 'PHP 8', 'Vue 3', 'MySQL', 'Redis', 'Tailwind CSS', 'JavaScript', 'REST APIs', 'Docker', 'AWS EC2', 'Nginx', 'GitHub Actions'];
+const tech = ['Laravel', 'PHP 8', 'Python', 'FastAPI', 'Vue 3', 'React', 'MySQL', 'Redis', 'RabbitMQ', 'REST APIs', 'Docker', 'Keycloak', 'AWS EC2', 'GitHub Actions'];
 ---
 
 <section class="hero" id="top">
@@ -17,7 +17,7 @@ const tech = ['Laravel', 'PHP 8', 'Vue 3', 'MySQL', 'Redis', 'Tailwind CSS', 'Ja
         site.available && (
           <p class="status enter" style="--d: 0ms">
             <span class="status__dot" aria-hidden="true" />
-            {site.role} at {site.company}
+            {site.jobTitle} at {site.company}
           </p>
         )
       }
@@ -55,7 +55,7 @@ const tech = ['Laravel', 'PHP 8', 'Vue 3', 'MySQL', 'Redis', 'Tailwind CSS', 'Ja
         <a class="icon-btn" href={`mailto:${site.email}`} aria-label="Email">
           <Icon name="mail" />
         </a>
-        <a class="icon-btn" href={`${base}/${site.resume}`} download aria-label="Download CV">
+        <a class="icon-btn" href={`${base}/${site.resume}`} download={site.resumeFileName} aria-label="Download CV">
           <Icon name="download" />
         </a>
       </div>
